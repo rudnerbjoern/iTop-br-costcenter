@@ -1,11 +1,11 @@
-# Cost Centers for iTop
+# iTop BR Cost Center
 
 [![GPL-3.0 license](https://img.shields.io/github/license/rudnerbjoern/iTop-br-costcenter)](LICENSE)
 [Download from GitHub Releases](https://github.com/rudnerbjoern/iTop-br-costcenter/releases)
 
 Create an organization-specific cost center catalog in iTop and assign its entries
 to configuration items (CIs), persons, and teams. Open a cost center to see the
-CIs assigned to it and the child cost centers below it.
+CIs assigned directly to it and its immediate child cost centers.
 
 ## What you can do
 
@@ -13,8 +13,8 @@ CIs assigned to it and the child cost centers below it.
   owner organization. Add a parent when it belongs under another cost center.
   Codes are unique within each organization.
 - **Find CIs by cost center.** Assign cost centers on supported CI forms and filter
-  searches by cost center. Available choices follow the organization hierarchy of
-  the CI.
+  searches by cost center. The organization filter admits the CI's own
+  organization and its ancestors.
 - **Assign cost centers to contacts.** Set the **Cost center** field on person
   and team forms. The field is also available in contact, person, and team searches.
 - **Track active and inactive entries.** New cost centers are active by default.
@@ -31,17 +31,41 @@ CIs assigned to it and the child cost centers below it.
 The base module uses iTop Configuration Management. The optional integrations
 also require their corresponding iTop module or extension.
 
-## Install and get started
+## Install and verify version 3.3.0
 
-1. Download the ZIP for your iTop version from
+For other versions, follow the instructions on the matching branch above.
+
+1. Download the 3.3.0 ZIP from
    [GitHub Releases](https://github.com/rudnerbjoern/iTop-br-costcenter/releases).
-2. Extract the package into the `extensions/` directory of your iTop installation.
+2. Download the matching `.sha256` file into the same directory. With
+   `sha256sum`, verify the ZIP before extraction. For 3.3.0, expect the archive
+   name followed by `OK` from this command.
+
+   ```sh
+   sha256sum --check br-costcenter-v3.3.0.zip.sha256
+   ```
+
+3. Extract the package into the `extensions/` directory of your iTop installation.
    The descriptor should be at `extensions/br-costcenter/extension.xml`.
-3. Run iTop Setup and select **Datamodel: Cost Center**.
-4. In the iTop back office, open **Catalogs → Cost Centers**. Create a cost center,
+4. Run iTop Setup and select **Datamodel: Cost Center**.
+5. In the iTop back office, open **Catalogs → Cost Centers**. Create a cost center,
    then assign it using the **Cost center** field on a supported CI form.
 
-The interface labels are available in English and German.
+The interface labels are available in English and German. To check the installation,
+assign a CI in the same organization, save, then reopen the cost center and check
+the **CIs** tab. If Setup cannot find the extension, check for a second wrapper
+directory and verify `itop-config-mgmt/3.3.0` and the [hard dependencies of the bridges](docs/integrations.md).
+
+## Documentation for iTop 3.3
+
+| Task | Guide |
+| --- | --- |
+| Create, move or retire cost centers | [Hierarchy and sample catalog](docs/cost-center-hierarchy.md) |
+| Assign a CI or contact and diagnose missing choices | [Organization filtering](docs/organization-filtering.md) |
+| Identify field owners, validation rules and supported forms | [Data model and class matrix](docs/data-model.md) |
+| Choose modules and check state restrictions | [Bridge compatibility and order defaults](docs/integrations.md) |
+| Find direct assignments or report across a subtree | [OQL cookbook](docs/oql-examples.md) |
+| Extend a class or reuse inherited fields | [Extension development](docs/extension-development.md) |
 
 ## Optional integrations
 
@@ -53,8 +77,8 @@ their dependencies to determine which bridges apply.
   makes it read-only in the resolved state.
 - **Project Management Light** exposes the field on projects.
 - **Medical Devices** exposes the field on supported medical device forms.
-- **Order Requests** supports a default cost center per request type. The default
-  fills a blank field or applies when the request type changes.
+- **Order Requests** supports a default cost center per request type. Changing
+  to an existing type can replace or clear a manual assignment.
 
 ## Development and license
 

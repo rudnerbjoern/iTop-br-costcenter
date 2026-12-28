@@ -1,0 +1,51 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "iTop BR Cost Center",
+    "description": "An iTop 3.3 extension for managing hierarchical, organization-specific cost centers and assigning them to configuration items, persons, and teams, with optional integrations for tickets, user requests, projects, medical devices, and order requests.",
+    "folders": [
+        "docs"
+    ],
+    "excludeFolders": [
+        ".dev",
+        ".github",
+        ".tmp",
+        ".vscode",
+        "tests",
+        "scripts",
+        "benchmarks",
+        "internal",
+        "archive",
+        "build",
+        "dist",
+        "generated",
+        "node_modules"
+    ],
+    "excludeFiles": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "changelog.md",
+        "NEWS.md",
+        "CONTRIBUTING.md",
+        "LICENSE.md",
+        "release-notes.md"
+    ],
+    "rules": [
+        "Use iTop 3.3 as the reference for main. Match br-costcenter/3.3.0 and its bridges to the installed modules. Use separate documentation for itop/3.2 and itop/2.7.",
+        "Identify CostCenter by code and org_id together. Supply name too. Inactive records still participate in the blocking code_org rule.",
+        "Use CostCenter.parent_id for the immediate parent and costcenters_list for direct children. Organization.parent_id defines a separate tree. Assignments do not propagate down either tree.",
+        "Write costcenter_id as an AttributeExternalKey. Read costcenter_name through the AttributeExternalField on FunctionalCI or Ticket with its bridge. Join Contact, Person or Team to CostCenter for the name.",
+        "Filter choices by the object's own organization and its ancestors. Bind :this->org_id in object context. Check obsolescence, permissions and write validation separately.",
+        "Use OQL class names and key joins. For all descendants join child.parent_id BELOW STRICT ancestor.id. Use equality for one level and BELOW to include the ancestor.",
+        "Reuse inherited fields in presentation and search deltas. Check optional class and fieldset availability before extending the model.",
+        "Check bridge dependencies and auto_select separately. UserRequest, Project and OrderRequest integrations require the ticket bridge. Medical devices reuse FunctionalCI fields.",
+        "On OrderRequest, check request_type_id changes before preserving a manual costcenter_id. A changed, found type can replace or clear the value."
+    ],
+    "previousVersions": [
+        {
+            "branch": "itop/3.2"
+        },
+        {
+            "branch": "itop/2.7"
+        }
+    ]
+}
